@@ -65,7 +65,8 @@ class ComputeReducedCouplings:
             # only form factor from an interpolated grid at LO: VBF
             if "VBF" not in redCp:
                 self.func_formfactors_interp["VBF"] = RedCoupLO.VBF_ff()
-                self.func_formfactors_interp["VBF13"] = RedCoupLO.VBF13_ff() 
+            if "VBF13" not in redCp:
+                self.func_formfactors_interp["VBF13"] = RedCoupLO.VBF13_ff()
         else:
             for key in ComputeReducedCouplings.formfactors_NNLOgridfunctions:
                 # store every needed interpolation function of form factors
@@ -91,8 +92,9 @@ class ComputeReducedCouplings:
             if "VBF" not in redCp and "VBF" not in self.func_formfactors_interp:
                 self.func_formfactors_interp["VBF"] = RedCoupLO.VBF_ff()
                 new_func_ff.append("VBF")
-                self.func_formfactors_interp["VBF13"] = RedCoupLO.VBF13_ff() 
-                new_func_ff.append("VBF13") 
+            if "VBF13" not in redCp and "VBF13" not in self.func_formfactors_interp:
+                self.func_formfactors_interp["VBF13"] = RedCoupLO.VBF13_ff()
+                new_func_ff.append("VBF13")
 
         else:
             for key in ComputeReducedCouplings.formfactors_NNLOgridfunctions:
